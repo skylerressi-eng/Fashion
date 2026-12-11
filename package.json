@@ -1,0 +1,26 @@
+{
+  "name": "fitroom",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Men's fashion app: build fits from real brands and try them on your own 3D avatar.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @fitroom/api dev",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter @fitroom/api db:generate",
+    "db:migrate": "pnpm --filter @fitroom/api db:migrate",
+    "db:seed": "pnpm --filter @fitroom/api db:seed",
+    "bootstrap": "pnpm install && pnpm db:migrate && pnpm db:seed",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

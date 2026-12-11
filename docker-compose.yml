@@ -1,0 +1,20 @@
+# Local development database. Start with: pnpm db:up
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fitroom
+      POSTGRES_PASSWORD: fitroom
+      POSTGRES_DB: fitroom
+    ports:
+      - "5432:5432"
+    volumes:
+      - fitroom-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fitroom"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  fitroom-db:
